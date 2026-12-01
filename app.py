@@ -6,8 +6,8 @@ import requests
 # Configurazione della pagina
 st.set_page_config(page_title="Svuota Frigo Smart", page_icon="🥗")
 
-# Recupera la chiave API dalle variabili d'ambiente di Render
-API_KEY = os.environ.get("MISTRAL_API_KEY")
+# Recupera la chiave API di OpenAI dalle variabili d'ambiente di Render
+API_KEY = os.environ.get("OPENAI_API_KEY")
 
 st.title("🥗 Svuota Frigo Smart")
 st.write("Inserisci gli ingredienti disponibili nella tua dispensa per trovare le ricette più adatte.")
@@ -21,12 +21,12 @@ if st.button("Cerca Ricette"):
     if not ingredienti_input:
         st.warning("Inserisci almeno un ingrediente!")
     elif not API_KEY:
-        st.error("Chiave API non configurata nelle impostazioni del server Render.")
+        st.error("Chiave API di OpenAI non configurata nelle impostazioni del server Render.")
     else:
-        with st.spinner("🔍 Ricerca delle ricette migliori nel database..."):
+        with st.spinner("🔍 Ricerca delle 5 ricette migliori nel database..."):
             try:
-                # Chiamata HTTP diretta all'API di Mistral
-                url = "https://api.mistral.ai/v1/chat/completions"
+                # Chiamata HTTP diretta all'API di OpenAI
+                url = "https://api.openai.com/v1/chat/completions"
                 headers = {
                     "Authorization": f"Bearer {API_KEY}",
                     "Content-Type": "application/json"
@@ -50,7 +50,7 @@ if st.button("Cerca Ricette"):
                 """
 
                 payload = {
-                    "model": "mistral-small-latest",
+                    "model": "gpt-4o-mini",
                     "messages": [
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": f"Crea 5 ricette usando principalmente questi ingredienti: {ingredienti_input}"}
